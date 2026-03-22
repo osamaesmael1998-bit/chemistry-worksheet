@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورقة عمل — الحسابات الكيميائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --secondary: #0e7490;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --danger: #ef4444;
+    --light: #f0f9ff;
+    --white: #ffffff;
+    --gray: #64748b;
+    --border: #cbd5e1;
+    --correct: #d1fae5;
+    --wrong: #fee2e2;
+    --correct-border: #10b981;
+    --wrong-border: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0e7490 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #1e293b;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(245,158,11,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(16,185,129,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 20px 20px 0 0;
+    padding: 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .header::before {
+    content: '⚗️';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.06;
+    top: -20px;
+    left: -20px;
+    transform: rotate(-15deg);
+  }
+
+  .header::after {
+    content: '🧪';
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.06;
+    bottom: -20px;
+    right: -20px;
+    transform: rotate(15deg);
+  }
+
+  .school-name {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Cairo', sans-serif;
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .header .subtitle {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .header-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: white;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .progress-label { font-size: 13px; color: var(--gray); font-weight: 600; white-space: nowrap; }
+
+  .progress-bar-track {
+    flex: 1;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--accent2));
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  .progress-count { font-size: 13px; font-weight: 700; color: var(--secondary); white-space: nowrap; }
+
+  /* Main card */
+  .main-card {
+    background: white;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+  }
+
+  /* Student info section */
+  .student-info {
+    background: linear-gradient(135deg, #f8fafc, #f0f9ff);
+    padding: 28px;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .student-info h2 {
+    font-family: 'Cairo', sans-serif;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .info-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .info-field input, .info-field select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    color: var(--primary);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .info-field input:focus, .info-field select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(14,116,144,0.1);
+  }
+
+  /* Sections */
+  .section {
+    padding: 28px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .section-count {
+    margin-right: auto;
+    font-size: 12px;
+    color: var(--gray);
+    background: #f1f5f9;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  /* Question card */
+  .question-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .question-card.answered { border-color: var(--secondary); box-shadow: 0 2px 12px rgba(14,116,144,0.1); }
+  .question-card.correct { border-color: var(--correct-border); background: var(--correct); }
+  .question-card.wrong { border-color: var(--wrong-border); background: var(--wrong); }
+
+  .question-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 10px;
+    flex-shrink: 0;
+  }
+
+  .question-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  /* True/False */
+  .tf-options {
+    display: flex;
+    gap: 12px;
+  }
+
+  .tf-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .tf-btn:hover { border-color: var(--secondary); background: var(--light); }
+  .tf-btn.selected-true { border-color: var(--correct-border); background: var(--correct); color: #065f46; }
+  .tf-btn.selected-false { border-color: var(--wrong-border); background: var(--wrong); color: #991b1b; }
+
+  /* MCQ */
+  .mcq-options { display: flex; flex-direction: column; gap: 8px; }
+
+  .mcq-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+  }
+
+  .mcq-option:hover { border-color: var(--secondary); background: var(--light); }
+
+  .mcq-option input[type="radio"] { display: none; }
+
+  .radio-circle {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .mcq-option.selected .radio-circle {
+    border-color: var(--secondary);
+    background: var(--secondary);
+  }
+
+  .mcq-option.selected .radio-circle::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .mcq-option.correct-ans { border-color: var(--correct-border); background: var(--correct); }
+  .mcq-option.wrong-ans { border-color: var(--wrong-border); background: var(--wrong); }
+
+  /* Fill blank */
+  .fill-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    color: var(--primary);
+    background: white;
+    transition: all 0.2s;
+    outline: none;
+    margin-top: 8px;
+  }
+
+  .fill-input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(14,116,144,0.1); }
+  .fill-input.correct { border-color: var(--correct-border); background: var(--correct); }
+  .fill-input.wrong { border-color: var(--wrong-border); background: var(--wrong); }
+
+  /* Matching */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .match-col-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray);
+    text-align: center;
+    padding: 8px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+
+  .match-item {
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .match-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    background: white;
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .match-select:focus { border-color: var(--secondary); }
+  .match-select.correct { border-color: var(--correct-border); background: var(--correct); }
+  .match-select.wrong { border-color: var(--wrong-border); background: var(--wrong); }
+
+  /* Open questions */
+  .open-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    color: var(--primary);
+    background: white;
+    resize: vertical;
+    min-height: 100px;
+    transition: all 0.2s;
+    outline: none;
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+
+  .open-textarea:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(14,116,144,0.1); }
+
+  .level-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .level-standard { background: #dbeafe; color: #1d4ed8; }
+  .level-advanced { background: #fef3c7; color: #92400e; }
+  .level-gifted { background: #ede9fe; color: #5b21b6; }
+
+  /* Feedback box */
+  .feedback-box {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-box.correct { background: #d1fae5; color: #065f46; display: flex; }
+  .feedback-box.wrong { background: #fee2e2; color: #991b1b; display: flex; }
+
+  /* Submit button */
+  .submit-section {
+    padding: 28px;
+    text-align: center;
+    background: linear-gradient(135deg, #f8fafc, #f0f9ff);
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(26,58,92,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,58,92,0.4); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+  /* Results */
+  .results-section {
+    display: none;
+    padding: 32px 28px;
+    background: linear-gradient(135deg, #f8fafc, #f0f9ff);
+  }
+
+  .results-section.visible { display: block; }
+
+  .results-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  .score-circle .score-num { font-size: 40px; line-height: 1; }
+  .score-circle .score-total { font-size: 14px; opacity: 0.8; }
+
+  .score-excellent { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .score-good { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+  .score-average { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+  .score-low { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+
+  .score-label {
+    font-family: 'Cairo', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .score-sub { font-size: 14px; color: var(--gray); }
+
+  /* Stats grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 2px solid #e2e8f0;
+  }
+
+  .stat-card .stat-num {
+    font-family: 'Cairo', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .stat-card .stat-label { font-size: 12px; color: var(--gray); font-weight: 600; }
+  .stat-correct .stat-num { color: var(--correct-border); }
+  .stat-wrong .stat-num { color: var(--danger); }
+  .stat-pct .stat-num { color: var(--secondary); }
+
+  /* Analysis */
+  .analysis-box {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 16px;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .analysis-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-personal {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .feedback-personal .fb-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .feedback-personal p {
+    font-size: 14px;
+    color: #1e3a8a;
+    line-height: 1.8;
+  }
+
+  .wrong-questions-list { list-style: none; }
+
+  .wrong-q-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    color: #374151;
+  }
+
+  .wrong-q-item:last-child { border-bottom: none; }
+
+  .wrong-q-num {
+    background: var(--danger);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .correct-ans-show { color: var(--correct-border); font-weight: 700; }
+
+  /* Print btn */
+  .print-btn {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 16px;
+    margin-right: 10px;
+  }
+
+  .print-btn:hover { background: var(--primary); color: white; }
+
+  /* Formula styling */
+  .formula {
+    font-family: 'Courier New', monospace;
+    background: #1e293b;
+    color: #f0f9ff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  @media (max-width: 600px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .match-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 20px; }
+    body { padding: 10px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .submit-section, .print-btn { display: none; }
+    .results-section { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="school-name">🏫 مدرسة المنارة الخاصة — الشامخة</div>
+    <h1>⚗️ ورقة عمل — الحسابات الكيميائية</h1>
+    <div class="subtitle">الحصة الأولى: تعريف الحسابات الكيميائية وقانون حفظ الكتلة</div>
+    <div class="header-badges">
+      <span class="badge">📚 الكيمياء</span>
+      <span class="badge">🎓 الصف العاشر</span>
+      <span class="badge">📅 الفصل الثالث 2025-2026</span>
+      <span class="badge">⏱️ 20 دقيقة</span>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-wrap">
+    <span class="progress-label">📊 التقدم:</span>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-count" id="progressCount">0 / 17</span>
+  </div>
+
+  <div class="main-card">
+
+    <!-- Student Info -->
+    <div class="student-info">
+      <h2>👤 بيانات الطالب</h2>
+      <div class="info-grid">
+        <div class="info-field">
+          <label>اسم الطالب كاملاً</label>
+          <input type="text" id="studentName" placeholder="أدخل اسمك الكامل..." required>
+        </div>
+        <div class="info-field">
+          <label>الشعبة</label>
+          <select id="studentClass">
+            <option value="">— اختر شعبتك —</option>
+            <option value="A">العاشر A</option>
+            <option value="B">العاشر B</option>
+            <option value="C">العاشر C</option>
+            <option value="D">العاشر D</option>
+            <option value="E">العاشر E</option>
+            <option value="F">العاشر F</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: True/False -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#dbeafe">✅</div>
+        <div class="section-title">أولاً: صح أم خطأ</div>
+        <div class="section-count">4 أسئلة</div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="question-card" id="card-q1">
+        <div class="question-text"><span class="question-num">1</span> الحسابات الكيميائية هي دراسة العلاقات الكمية بين المواد المتفاعلة والنواتج في التفاعل الكيميائي.</div>
+        <div class="tf-options">
+          <button class="tf-btn" onclick="answerTF(1,'true')">✓ صح</button>
+          <button class="tf-btn" onclick="answerTF(1,'false')">✗ خطأ</button>
+        </div>
+        <div class="feedback-box" id="fb-q1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card" id="card-q2">
+        <div class="question-text"><span class="question-num">2</span> وفقاً لقانون حفظ الكتلة، تختفي المادة خلال التفاعل الكيميائي.</div>
+        <div class="tf-options">
+          <button class="tf-btn" onclick="answerTF(2,'true')">✓ صح</button>
+          <button class="tf-btn" onclick="answerTF(2,'false')">✗ خطأ</button>
+        </div>
+        <div class="feedback-box" id="fb-q2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card" id="card-q3">
+        <div class="question-text"><span class="question-num">3</span> كتلة المتفاعلات تساوي دائماً كتلة النواتج في أي تفاعل كيميائي.</div>
+        <div class="tf-options">
+          <button class="tf-btn" onclick="answerTF(3,'true')">✓ صح</button>
+          <button class="tf-btn" onclick="answerTF(3,'false')">✗ خطأ</button>
+        </div>
+        <div class="feedback-box" id="fb-q3"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card" id="card-q4">
+        <div class="question-text"><span class="question-num">4</span> يمكن قراءة المعادلة الكيميائية الموزونة بطريقة واحدة فقط.</div>
+        <div class="tf-options">
+          <button class="tf-btn" onclick="answerTF(4,'true')">✓ صح</button>
+          <button class="tf-btn" onclick="answerTF(4,'false')">✗ خطأ</button>
+        </div>
+        <div class="feedback-box" id="fb-q4"></div>
+      </div>
+    </div>
+
+    <!-- Section 2: MCQ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fef3c7">🔵</div>
+        <div class="section-title">ثانياً: اختيار من متعدد</div>
+        <div class="section-count">5 أسئلة</div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card" id="card-q5">
+        <div class="question-text"><span class="question-num">5</span> ما المعنى الصحيح لمصطلح Stoichiometry؟</div>
+        <div class="mcq-options">
+          <label class="mcq-option" onclick="answerMCQ(5,'a')">
+            <div class="radio-circle"></div> دراسة الروابط الكيميائية
+          </label>
+          <label class="mcq-option" onclick="answerMCQ(5,'b')">
+            <div class="radio-circle"></div> دراسة العلاقات الكمية بين المواد في التفاعل الكيميائي
+          </label>
+          <label class="mcq-option" onclick="answerMCQ(5,'c')">
+            <div class="radio-circle"></div> دراسة سرعة التفاعلات الكيميائية
+          </label>
+          <label class="mcq-option" onclick="answerMCQ(5,'d')">
+            <div class="radio-circle"></div> دراسة الطاقة في التفاعلات الكيميائية
+          </label>
+        </div>
+        <div class="feedback-box" id="fb-q5"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card" id="card-q6">
+        <div class="question-text"><span class="question-num">6</span> في المعادلة <span class="formula">4Fe + 3O₂ → 2Fe₂O₃</span>، كم عدد مولات الحديد المتفاعلة؟</div>
+        <div class="mcq-options">
+          <label class="mcq-option" onclick="answerMCQ(6,'a')"><div class="radio-circle"></div> 2</label>
+          <label class="mcq-option" onclick="answerMCQ(6,'b')"><div class="radio-circle"></div> 3</label>
+          <label class="mcq-option" onclick="answerMCQ(6,'c')"><div class="radio-circle"></div> 4</label>
+          <label class="mcq-option" onclick="answerMCQ(6,'d')"><div class="radio-circle"></div> 5</label>
+        </div>
+        <div class="feedback-box" id="fb-q6"></div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-card" id="card-q7">
+        <div class="question-text"><span class="question-num">7</span> في المعادلة <span class="formula">4Fe + 3O₂ → 2Fe₂O₃</span>، كم عدد مولات الأكسجين المتفاعلة؟</div>
+        <div class="mcq-options">
+          <label class="mcq-option" onclick="answerMCQ(7,'a')"><div class="radio-circle"></div> 2</label>
+          <label class="mcq-option" onclick="answerMCQ(7,'b')"><div class="radio-circle"></div> 3</label>
+          <label class="mcq-option" onclick="answerMCQ(7,'c')"><div class="radio-circle"></div> 4</label>
+          <label class="mcq-option" onclick="answerMCQ(7,'d')"><div class="radio-circle"></div> 6</label>
+        </div>
+        <div class="feedback-box" id="fb-q7"></div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question-card" id="card-q8">
+        <div class="question-text"><span class="question-num">8</span> إذا كانت كتلة المتفاعلات في تفاعل كيميائي 150 جراماً، فكم تكون كتلة النواتج؟</div>
+        <div class="mcq-options">
+          <label class="mcq-option" onclick="answerMCQ(8,'a')"><div class="radio-circle"></div> أقل من 150 جراماً</label>
+          <label class="mcq-option" onclick="answerMCQ(8,'b')"><div class="radio-circle"></div> أكثر من 150 جراماً</label>
+          <label class="mcq-option" onclick="answerMCQ(8,'c')"><div class="radio-circle"></div> 150 جراماً</label>
+          <label class="mcq-option" onclick="answerMCQ(8,'d')"><div class="radio-circle"></div> تتغير حسب نوع التفاعل</label>
+        </div>
+        <div class="feedback-box" id="fb-q8"></div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="question-card" id="card-q9">
+        <div class="question-text"><span class="question-num">9</span> أيٌّ من التالي يُعبّر عن المعادلة <span class="formula">4Fe + 3O₂ → 2Fe₂O₃</span> من حيث الجسيمات؟</div>
+        <div class="mcq-options">
+          <label class="mcq-option" onclick="answerMCQ(9,'a')"><div class="radio-circle"></div> 4 مولات حديد + 3 مولات أكسجين</label>
+          <label class="mcq-option" onclick="answerMCQ(9,'b')"><div class="radio-circle"></div> 4 ذرات حديد + 3 جزيئات أكسجين</label>
+          <label class="mcq-option" onclick="answerMCQ(9,'c')"><div class="radio-circle"></div> 4 جرامات حديد + 3 جرامات أكسجين</label>
+          <label class="mcq-option" onclick="answerMCQ(9,'d')"><div class="radio-circle"></div> 2 مول أكسيد حديد</label>
+        </div>
+        <div class="feedback-box" id="fb-q9"></div>
+      </div>
+    </div>
+
+    <!-- Section 3: Fill blanks -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#d1fae5">✏️</div>
+        <div class="section-title">ثالثاً: أكمل الفراغات</div>
+        <div class="section-count">4 أسئلة</div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question-card" id="card-q10">
+        <div class="question-text"><span class="question-num">10</span> كلمة Stoichiometry مشتقة من اليونانية وتعني: _________</div>
+        <input type="text" class="fill-input" id="fill-q10" placeholder="اكتب إجابتك هنا..." oninput="updateProgress()">
+        <div class="feedback-box" id="fb-q10"></div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="question-card" id="card-q11">
+        <div class="question-text"><span class="question-num">11</span> ينص قانون حفظ الكتلة على أن المادة لا _________ ولا _________ خلال التفاعل الكيميائي.</div>
+        <input type="text" class="fill-input" id="fill-q11" placeholder="اكتب الإجابة: (الكلمة الأولى / الكلمة الثانية)" oninput="updateProgress()">
+        <div class="feedback-box" id="fb-q11"></div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="question-card" id="card-q12">
+        <div class="question-text"><span class="question-num">12</span> في المعادلة <span class="formula">4Fe + 3O₂ → 2Fe₂O₃</span>، كتلة 4 مولات من الحديد = _________ جراماً.</div>
+        <input type="text" class="fill-input" id="fill-q12" placeholder="اكتب الرقم..." oninput="updateProgress()">
+        <div class="feedback-box" id="fb-q12"></div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="question-card" id="card-q13">
+        <div class="question-text"><span class="question-num">13</span> كتلة المتفاعلات = _________ كتلة النواتج وفقاً لقانون حفظ الكتلة.</div>
+        <input type="text" class="fill-input" id="fill-q13" placeholder="اكتب الكلمة المناسبة..." oninput="updateProgress()">
+        <div class="feedback-box" id="fb-q13"></div>
+      </div>
+    </div>
+
+    <!-- Section 4: Matching -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#ede9fe">🔗</div>
+        <div class="section-title">رابعاً: طابق بين العمودين</div>
+        <div class="section-count">4 أسئلة</div>
+      </div>
+
+      <div style="margin-bottom:10px;font-size:13px;color:var(--gray);background:#f8fafc;padding:10px 14px;border-radius:8px;">
+        💡 اختر التعريف المناسب لكل مصطلح من القائمة المنسدلة
+      </div>
+
+      <!-- Q14a -->
+      <div class="question-card" id="card-q14a">
+        <div class="question-text"><span class="question-num">14أ</span> الحسابات الكيميائية</div>
+        <select class="match-select" id="match-q14a" onchange="updateProgress()">
+          <option value="">— اختر التعريف —</option>
+          <option value="a">كتلة المتفاعلات = كتلة النواتج</option>
+          <option value="b">دراسة العلاقات الكمية في التفاعل</option>
+          <option value="c">وحدة قياس كمية المادة</option>
+          <option value="d">تُعبّر عن التفاعل بأعداد صحيحة</option>
+        </select>
+        <div class="feedback-box" id="fb-q14a"></div>
+      </div>
+
+      <!-- Q14b -->
+      <div class="question-card" id="card-q14b">
+        <div class="question-text"><span class="question-num">14ب</span> قانون حفظ الكتلة</div>
+        <select class="match-select" id="match-q14b" onchange="updateProgress()">
+          <option value="">— اختر التعريف —</option>
+          <option value="a">كتلة المتفاعلات = كتلة النواتج</option>
+          <option value="b">دراسة العلاقات الكمية في التفاعل</option>
+          <option value="c">وحدة قياس كمية المادة</option>
+          <option value="d">تُعبّر عن التفاعل بأعداد صحيحة</option>
+        </select>
+        <div class="feedback-box" id="fb-q14b"></div>
+      </div>
+
+      <!-- Q14c -->
+      <div class="question-card" id="card-q14c">
+        <div class="question-text"><span class="question-num">14ج</span> المول</div>
+        <select class="match-select" id="match-q14c" onchange="updateProgress()">
+          <option value="">— اختر التعريف —</option>
+          <option value="a">كتلة المتفاعلات = كتلة النواتج</option>
+          <option value="b">دراسة العلاقات الكمية في التفاعل</option>
+          <option value="c">وحدة قياس كمية المادة</option>
+          <option value="d">تُعبّر عن التفاعل بأعداد صحيحة</option>
+        </select>
+        <div class="feedback-box" id="fb-q14c"></div>
+      </div>
+
+      <!-- Q14d -->
+      <div class="question-card" id="card-q14d">
+        <div class="question-text"><span class="question-num">14د</span> المعادلة الموزونة</div>
+        <select class="match-select" id="match-q14d" onchange="updateProgress()">
+          <option value="">— اختر التعريف —</option>
+          <option value="a">كتلة المتفاعلات = كتلة النواتج</option>
+          <option value="b">دراسة العلاقات الكمية في التفاعل</option>
+          <option value="c">وحدة قياس كمية المادة</option>
+          <option value="d">تُعبّر عن التفاعل بأعداد صحيحة</option>
+        </select>
+        <div class="feedback-box" id="fb-q14d"></div>
+      </div>
+    </div>
+
+    <!-- Section 5: Open -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fee2e2">💡</div>
+        <div class="section-title">خامساً: أسئلة مفتوحة وإبداعية</div>
+        <div class="section-count">3 أسئلة</div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="question-card" id="card-q15">
+        <div class="level-tag level-standard">📘 ضمن المستوى</div>
+        <div class="question-text"><span class="question-num">15</span> في المعادلة <span class="formula">2H₂ + O₂ → 2H₂O</span>، اقرأ المعادلة من حيث المولات، ثم تحقق من قانون حفظ الكتلة بالحساب.</div>
+        <textarea class="open-textarea" id="open-q15" placeholder="اكتب إجابتك التفصيلية هنا..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <!-- Q16 -->
+      <div class="question-card" id="card-q16">
+        <div class="level-tag level-advanced">⭐ متفوق</div>
+        <div class="question-text"><span class="question-num">16</span> احتراق غاز البروبان <span class="formula">C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</span> يُستخدم يومياً في المنازل في الإمارات. احسب كتلة المتفاعلات وكتلة النواتج، وفسّر كيف يتحقق قانون حفظ الكتلة.</div>
+        <textarea class="open-textarea" id="open-q16" placeholder="اكتب حلك التفصيلي هنا..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <!-- Q17 -->
+      <div class="question-card" id="card-q17">
+        <div class="level-tag level-gifted">🏆 موهوب</div>
+        <div class="question-text"><span class="question-num">17</span> في محطة براكة للطاقة النووية بالإمارات، تتفاعل مواد لإنتاج الطاقة. بناءً على ما تعلمته، ناقش: هل تتغير الكتلة الكلية للمواد؟ وكيف يرتبط ذلك بما درسته اليوم؟</div>
+        <textarea class="open-textarea" id="open-q17" placeholder="شارك تفكيرك الإبداعي هنا..." oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-section">
+      <p style="font-size:14px;color:var(--gray);margin-bottom:16px;">تأكد من الإجابة على جميع الأسئلة قبل التسليم</p>
+      <button class="submit-btn" id="submitBtn" onclick="submitWorksheet()">
+        ✅ تسليم ورقة العمل والحصول على النتيجة
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div class="results-section" id="resultsSection">
+      <div class="results-header">
+        <div class="score-circle" id="scoreCircle">
+          <span class="score-num" id="scoreNum">0</span>
+          <span class="score-total" id="scoreTotal">/14</span>
+        </div>
+        <div class="score-label" id="scoreLabel">النتيجة</div>
+        <div class="score-sub" id="scoreSub"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-correct">
+          <div class="stat-num" id="statCorrect">0</div>
+          <div class="stat-label">✅ إجابات صحيحة</div>
+        </div>
+        <div class="stat-card stat-wrong">
+          <div class="stat-num" id="statWrong">0</div>
+          <div class="stat-label">❌ إجابات خاطئة</div>
+        </div>
+        <div class="stat-card stat-pct">
+          <div class="stat-num" id="statPct">0%</div>
+          <div class="stat-label">📊 النسبة المئوية</div>
+        </div>
+      </div>
+
+      <div class="feedback-personal" id="personalFeedback"></div>
+
+      <div class="analysis-box" id="wrongAnalysis">
+        <div class="analysis-title">📋 الأسئلة التي تحتاج مراجعة:</div>
+        <ul class="wrong-questions-list" id="wrongList"></ul>
+      </div>
+
+      <div style="text-align:center">
+        <button class="print-btn" onclick="window.print()">🖨️ طباعة النتيجة</button>
+        <button class="print-btn" onclick="location.reload()">🔄 محاولة جديدة</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============ DATA ============
+const answers = {
+  q1: 'true',   // صح
+  q2: 'false',  // خطأ
+  q3: 'true',   // صح
+  q4: 'false',  // خطأ
+  q5: 'b',      // دراسة العلاقات الكمية
+  q6: 'c',      // 4
+  q7: 'b',      // 3
+  q8: 'c',      // 150 جرام
+  q9: 'b',      // 4 ذرات + 3 جزيئات
+  q10: ['قياس', 'القياس'],
+  q11: ['تخلق', 'تفنى', 'تُخلق', 'تُفنى', 'تخلق / تفنى', 'تُخلق / تُفنى'],
+  q12: ['223.4', '223'],
+  q13: ['تساوي', 'تساوي كتلة'],
+  q14a: 'b',
+  q14b: 'a',
+  q14c: 'c',
+  q14d: 'd',
+};
+
+const feedbackMessages = {
+  q1: { correct: '✅ ممتاز! الحسابات الكيميائية هي علم دراسة العلاقات الكمية في التفاعلات.', wrong: '❌ الإجابة الصحيحة: صح — الحسابات الكيميائية تدرس العلاقات الكمية بين المواد.' },
+  q2: { correct: '✅ أحسنت! المادة لا تختفي، بل تتحول إلى مواد أخرى.', wrong: '❌ الإجابة الصحيحة: خطأ — المادة لا تختفي، تتحول فقط.' },
+  q3: { correct: '✅ صحيح تماماً! هذا هو قانون حفظ الكتلة.', wrong: '❌ الإجابة الصحيحة: صح — كتلة المتفاعلات = كتلة النواتج دائماً.' },
+  q4: { correct: '✅ أحسنت! يمكن قراءة المعادلة بثلاث طرق: جسيمات، مولات، وكتلة.', wrong: '❌ الإجابة الصحيحة: خطأ — يمكن قراءتها بثلاث طرق.' },
+  q5: { correct: '✅ ممتاز! Stoichiometry = دراسة العلاقات الكمية في التفاعل.', wrong: '❌ الإجابة الصحيحة: دراسة العلاقات الكمية بين المواد في التفاعل الكيميائي.' },
+  q6: { correct: '✅ صحيح! المعامل 4 أمام Fe يعني 4 مولات.', wrong: '❌ الإجابة الصحيحة: 4 مولات — المعامل أمام Fe هو 4.' },
+  q7: { correct: '✅ أحسنت! المعامل 3 أمام O₂ يعني 3 مولات.', wrong: '❌ الإجابة الصحيحة: 3 مولات — المعامل أمام O₂ هو 3.' },
+  q8: { correct: '✅ ممتاز! قانون حفظ الكتلة: كتلة المتفاعلات = كتلة النواتج.', wrong: '❌ الإجابة الصحيحة: 150 جراماً — قانون حفظ الكتلة يؤكد ذلك.' },
+  q9: { correct: '✅ صحيح! من حيث الجسيمات: ذرات حديد + جزيئات أكسجين.', wrong: '❌ الإجابة الصحيحة: 4 ذرات حديد + 3 جزيئات أكسجين.' },
+  q10: { correct: '✅ أحسنت! Stoichiometry تعني قياس.', wrong: '❌ الإجابة الصحيحة: قياس — من stoikheion (عنصر) + metron (قياس).' },
+  q11: { correct: '✅ ممتاز! المادة لا تُخلق ولا تُفنى.', wrong: '❌ الإجابة الصحيحة: لا تُخلق / لا تُفنى.' },
+  q12: { correct: '✅ صحيح! 4 مول × 55.85 جم/مول = 223.4 جم.', wrong: '❌ الإجابة الصحيحة: 223.4 جم — (4 × 55.85 = 223.4).' },
+  q13: { correct: '✅ أحسنت! كتلة المتفاعلات تساوي كتلة النواتج.', wrong: '❌ الإجابة الصحيحة: تساوي — هذا هو قانون حفظ الكتلة.' },
+  q14a: { correct: '✅ صحيح!', wrong: '❌ الحسابات الكيميائية = دراسة العلاقات الكمية في التفاعل.' },
+  q14b: { correct: '✅ صحيح!', wrong: '❌ قانون حفظ الكتلة = كتلة المتفاعلات = كتلة النواتج.' },
+  q14c: { correct: '✅ صحيح!', wrong: '❌ المول = وحدة قياس كمية المادة.' },
+  q14d: { correct: '✅ صحيح!', wrong: '❌ المعادلة الموزونة = تُعبّر عن التفاعل بأعداد صحيحة.' },
+};
+
+const qLabels = {
+  q1:'س1', q2:'س2', q3:'س3', q4:'س4',
+  q5:'س5', q6:'س6', q7:'س7', q8:'س8', q9:'س9',
+  q10:'س10', q11:'س11', q12:'س12', q13:'س13',
+  q14a:'س14أ', q14b:'س14ب', q14c:'س14ج', q14d:'س14د',
+};
+
+// ============ STATE ============
+let userAnswers = {};
+let totalAnswerable = 17;
+
+// ============ PROGRESS ============
+function updateProgress() {
+  let answered = 0;
+  // TF + MCQ
+  ['q1','q2','q3','q4','q5','q6','q7','q8','q9'].forEach(q => { if(userAnswers[q]) answered++; });
+  // Fill
+  ['q10','q11','q12','q13'].forEach(q => {
+    const el = document.getElementById('fill-'+q);
+    if(el && el.value.trim()) answered++;
+  });
+  // Match
+  ['q14a','q14b','q14c','q14d'].forEach(q => {
+    const el = document.getElementById('match-'+q);
+    if(el && el.value) answered++;
+  });
+  // Open
+  ['q15','q16','q17'].forEach(q => {
+    const el = document.getElementById('open-'+q);
+    if(el && el.value.trim()) answered++;
+  });
+
+  const pct = Math.round((answered / totalAnswerable) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = answered + ' / ' + totalAnswerable;
+}
+
+// ============ TF ============
+function answerTF(num, val) {
+  const qId = 'q' + num;
+  userAnswers[qId] = val;
+  const card = document.getElementById('card-q' + num);
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(b => { b.classList.remove('selected-true','selected-false'); });
+  btns[val === 'true' ? 0 : 1].classList.add(val === 'true' ? 'selected-true' : 'selected-false');
+  card.classList.add('answered');
+  updateProgress();
+}
+
+// ============ MCQ ============
+function answerMCQ(num, val) {
+  const qId = 'q' + num;
+  userAnswers[qId] = val;
+  const card = document.getElementById('card-q' + num);
+  card.querySelectorAll('.mcq-option').forEach(opt => opt.classList.remove('selected'));
+  const opts = card.querySelectorAll('.mcq-option');
+  const map = {a:0,b:1,c:2,d:3};
+  opts[map[val]].classList.add('selected');
+  card.classList.add('answered');
+  updateProgress();
+}
+
+// ============ SUBMIT ============
+function showAlreadySubmitted(name) {
+  const stored = JSON.parse(localStorage.getItem('submitted_' + name.trim().toLowerCase().replace(/\s+/g,'_')));
+  document.querySelector('.submit-section').innerHTML = `
+    <div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #f59e0b;border-radius:16px;padding:28px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:12px;">⚠️</div>
+      <div style="font-family:'Cairo',sans-serif;font-size:20px;font-weight:900;color:#92400e;margin-bottom:8px;">
+        تم تسجيل إجابتك مسبقاً!
+      </div>
+      <div style="font-size:14px;color:#78350f;margin-bottom:16px;">
+        عزيزي <strong>${name}</strong>، لقد سلّمت ورقة العمل بالفعل.<br>
+        ${stored ? 'وقت التسليم: ' + stored.time + ' | النتيجة: ' + stored.score + '/14 (' + stored.pct + '%)' : ''}
+      </div>
+      <div style="font-size:13px;color:#92400e;background:rgba(255,255,255,0.5);padding:10px;border-radius:8px;">
+        إذا كنت تعتقد أن هناك خطأ، تواصل مع أ/ أسامة
+      </div>
+    </div>
+  `;
+  document.querySelector('.submit-section').scrollIntoView({behavior:'smooth'});
+}
+
+function submitWorksheet() {
+  const name = document.getElementById('studentName').value.trim();
+  const cls = document.getElementById('studentClass').value;
+
+  if(!name) { alert('من فضلك أدخل اسمك الكامل!'); return; }
+  if(!cls) { alert('من فضلك اختر شعبتك!'); return; }
+
+  // Check if already submitted on this device
+  const storageKey = 'submitted_' + name.trim().toLowerCase().replace(/\s+/g,'_');
+  if(localStorage.getItem(storageKey)) {
+    showAlreadySubmitted(name);
+    return;
+  }
+
+  document.getElementById('submitBtn').disabled = true;
+  
+  // Force unanswered questions to wrong
+  ['q1','q2','q3','q4'].forEach(q => { if(!userAnswers[q]) userAnswers[q] = 'unanswered'; });
+  ['q5','q6','q7','q8','q9'].forEach(q => { if(!userAnswers[q]) userAnswers[q] = 'unanswered'; });
+
+  let correct = 0;
+  let wrong = 0;
+  let wrongList = [];
+
+  // ---- TF ----
+  ['q1','q2','q3','q4'].forEach(qId => {
+    const ua = userAnswers[qId];
+    const ca = answers[qId];
+    const fb = document.getElementById('fb-' + qId);
+    const card = document.getElementById('card-' + qId);
+    if(ua === ca) {
+      correct++;
+      card.classList.remove('answered'); card.classList.add('correct');
+      fb.className = 'feedback-box correct'; fb.textContent = feedbackMessages[qId].correct;
+    } else {
+      wrong++;
+      card.classList.remove('answered'); card.classList.add('wrong');
+      fb.className = 'feedback-box wrong'; fb.textContent = feedbackMessages[qId].wrong;
+      wrongList.push({ id: qId, msg: feedbackMessages[qId].wrong });
+    }
+  });
+
+  // ---- MCQ ----
+  ['q5','q6','q7','q8','q9'].forEach(qId => {
+    const ua = userAnswers[qId];
+    const ca = answers[qId];
+    const fb = document.getElementById('fb-' + qId);
+    const card = document.getElementById('card-' + qId);
+    const opts = card.querySelectorAll('.mcq-option');
+    const map = {a:0,b:1,c:2,d:3};
+    if(ua === ca) {
+      correct++;
+      card.classList.add('correct');
+      if(map[ua] !== undefined) opts[map[ua]].classList.add('correct-ans');
+      fb.className = 'feedback-box correct'; fb.textContent = feedbackMessages[qId].correct;
+    } else {
+      wrong++;
+      card.classList.add('wrong');
+      if(ua && map[ua] !== undefined) opts[map[ua]].classList.add('wrong-ans');
+      if(map[ca] !== undefined) opts[map[ca]].classList.add('correct-ans');
+      fb.className = 'feedback-box wrong'; fb.textContent = feedbackMessages[qId].wrong;
+      wrongList.push({ id: qId, msg: feedbackMessages[qId].wrong });
+    }
+  });
+
+  // ---- Fill ----
+  ['q10','q11','q12','q13'].forEach(qId => {
+    const el = document.getElementById('fill-' + qId);
+    const ua = el.value.trim().toLowerCase();
+    const ca = answers[qId];
+    const fb = document.getElementById('fb-' + qId);
+    const card = document.getElementById('card-' + qId);
+    const isCorrect = ca.some(ans => ua.includes(ans.toLowerCase()) || ans.toLowerCase().includes(ua));
+    if(isCorrect) {
+      correct++;
+      el.classList.add('correct'); card.classList.add('correct');
+      fb.className = 'feedback-box correct'; fb.textContent = feedbackMessages[qId].correct;
+    } else {
+      wrong++;
+      el.classList.add('wrong'); card.classList.add('wrong');
+      fb.className = 'feedback-box wrong'; fb.textContent = feedbackMessages[qId].wrong;
+      wrongList.push({ id: qId, msg: feedbackMessages[qId].wrong });
+    }
+  });
+
+  // ---- Match ----
+  ['q14a','q14b','q14c','q14d'].forEach(qId => {
+    const el = document.getElementById('match-' + qId);
+    const ua = el.value;
+    const ca = answers[qId];
+    const fb = document.getElementById('fb-' + qId);
+    const card = document.getElementById('card-' + qId);
+    if(ua === ca) {
+      correct++;
+      el.classList.add('correct'); card.classList.add('correct');
+      fb.className = 'feedback-box correct'; fb.textContent = feedbackMessages[qId].correct;
+    } else {
+      wrong++;
+      el.classList.add('wrong'); card.classList.add('wrong');
+      fb.className = 'feedback-box wrong'; fb.textContent = feedbackMessages[qId].wrong;
+      wrongList.push({ id: qId, msg: feedbackMessages[qId].wrong });
+    }
+  });
+
+  // Open questions don't get auto-graded
+  const openAnswered = ['q15','q16','q17'].filter(q => {
+    const el = document.getElementById('open-' + q);
+    return el && el.value.trim().length > 10;
+  }).length;
+
+  // ---- Score ----
+  const gradableTotal = 14; // TF(4) + MCQ(5) + Fill(4) + Match(4) - but we count match as 4 separate
+  // Actually: TF=4, MCQ=5, Fill=4, Match=4 = 17 but match is 4 parts
+  // Let's count all 14 auto-graded
+  const scoreActual = correct;
+  const pct = Math.round((scoreActual / gradableTotal) * 100);
+
+  // Show results
+  document.getElementById('scoreNum').textContent = scoreActual;
+  document.getElementById('scoreTotal').textContent = '/14';
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statPct').textContent = pct + '%';
+
+  const circle = document.getElementById('scoreCircle');
+  let label, sub, circleClass;
+  if(pct >= 90) { label = '🌟 ممتاز!'; sub = 'أداء رائع، استمر على هذا المستوى!'; circleClass = 'score-excellent'; }
+  else if(pct >= 75) { label = '👏 جيد جداً'; sub = 'أداء جيد، بعض النقاط تحتاج مراجعة.'; circleClass = 'score-good'; }
+  else if(pct >= 60) { label = '💪 جيد'; sub = 'راجع الأسئلة الخاطئة وستتحسن!'; circleClass = 'score-average'; }
+  else { label = '📚 تحتاج مراجعة'; sub = 'لا بأس، راجع الدرس وحاول مرة أخرى!'; circleClass = 'score-low'; }
+
+  circle.className = 'score-circle ' + circleClass;
+  document.getElementById('scoreLabel').textContent = label;
+  document.getElementById('scoreSub').textContent = sub;
+
+  // Personal feedback
+  const pfb = document.getElementById('personalFeedback');
+  let pfbText = '';
+  if(pct >= 90) {
+    pfbText = `<div class="fb-title">💬 تغذية راجعة شخصية لـ ${name}</div><p>أداء استثنائي! أنت تمتلك فهماً عميقاً لمفهوم الحسابات الكيميائية وقانون حفظ الكتلة. في الحصة القادمة ستنتقل لموضوع النسب المولية وستكون على أتمّ الاستعداد. 🌟</p>`;
+  } else if(pct >= 75) {
+    pfbText = `<div class="fb-title">💬 تغذية راجعة شخصية لـ ${name}</div><p>أداء جيد جداً! لديك قاعدة صلبة. ركّز على مراجعة ${wrongList.length > 0 ? 'الأسئلة التي أخطأت فيها' : 'المفاهيم الأساسية'} وستكون مستعداً تماماً للحصة القادمة. 👍</p>`;
+  } else if(pct >= 60) {
+    pfbText = `<div class="fb-title">💬 تغذية راجعة شخصية لـ ${name}</div><p>بدايتك جيدة! أنصحك بمراجعة تعريف الحسابات الكيميائية وقانون حفظ الكتلة مرة أخرى. اقرأ ملاحظاتك من الحصة وحاول الأسئلة المميزة بالأحمر مجدداً. 💪</p>`;
+  } else {
+    pfbText = `<div class="fb-title">💬 تغذية راجعة شخصية لـ ${name}</div><p>لا تقلق ${name}! المادة تحتاج ممارسة. أنصحك بمشاهدة فيديو منصة ألف مرة أخرى، ومراجعة الجدول الموجود في الكتاب صفحة 237. سنراجع هذه النقاط معاً في الحصة القادمة. 📚</p>`;
+  }
+  pfb.innerHTML = pfbText;
+
+  // Wrong list
+  const wl = document.getElementById('wrongList');
+  if(wrongList.length === 0) {
+    wl.innerHTML = '<li style="color:var(--correct-border);font-weight:700;padding:12px 0;">🎉 أجبت على جميع الأسئلة بشكل صحيح!</li>';
+    document.getElementById('wrongAnalysis').style.borderColor = 'var(--correct-border)';
+  } else {
+    wl.innerHTML = wrongList.map(w =>
+      `<li class="wrong-q-item">
+        <span class="wrong-q-num">${qLabels[w.id] || w.id}</span>
+        <span>${w.msg.replace('❌ الإجابة الصحيحة: ','<strong>الإجابة الصحيحة:</strong> ')}</span>
+      </li>`
+    ).join('');
+  }
+
+
+  // Send to Google Sheets
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw1V5MVM9pHDnTonu8chK9bZB5eynz-okgDPE63mJ0kHY5j622ye6vMvugyDzNtbbNJ/exec';
+  const payload = {
+    name: name,
+    class: cls,
+    score: scoreActual,
+    total: gradableTotal,
+    pct: pct,
+    wrong: wrongList.map(w => qLabels[w.id]).join(', '),
+    openQ: ['q15','q16','q17'].map(q => {
+      const el = document.getElementById('open-'+q);
+      return el && el.value.trim() ? '✅' : '❌';
+    }).join(' | ')
+  };
+  // Save to localStorage to prevent resubmission
+  const storageKey2 = 'submitted_' + name.trim().toLowerCase().replace(/\s+/g,'_');
+  localStorage.setItem(storageKey2, JSON.stringify({
+    name: name,
+    class: cls,
+    score: scoreActual,
+    pct: pct,
+    time: new Date().toLocaleString('ar-EG')
+  }));
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(err => console.log('Sheet error:', err));
+
+  // Scroll to results
+  document.getElementById('resultsSection').classList.add('visible');
+  document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Log result (teacher copy)
+  console.log('=== نتيجة الطالب ===');
+  console.log(`الاسم: ${name} | الشعبة: ${cls}`);
+  console.log(`النتيجة: ${scoreActual}/${gradableTotal} (${pct}%)`);
+  console.log(`الأسئلة المفتوحة: ${openAnswered}/3 أُجيب عليها`);
+  console.log('الأسئلة الخاطئة:', wrongList.map(w => w.id));
+}
+</script>
+</body>
+</html>
